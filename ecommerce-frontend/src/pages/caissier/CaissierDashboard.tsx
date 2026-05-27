@@ -1,0 +1,1 @@
+export { CaissierDashboard } from './CaissierPages'

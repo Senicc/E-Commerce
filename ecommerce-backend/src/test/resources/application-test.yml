@@ -1,0 +1,34 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+jwt:
+  secret: dGVzdC1zZWNyZXQta2V5LW1pbmltdW0tMjU2LWJpdHMtZm9yLXVuaXQtdGVzdA==
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000
+
+cloudinary:
+  cloud-name: test
+  api-key: test
+  api-secret: test
+
+stripe:
+  secret-key: sk_test_dummy_key_for_tests
+  webhook-secret: whsec_dummy
+
+spring.mail:
+  host: localhost
+  port: 1025
+
+logging:
+  level:
+    root: WARN
+    com.ecommerce: INFO

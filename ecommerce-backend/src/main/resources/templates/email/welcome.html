@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenue sur ShopMG</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f4f5; font-family:'Inter',Arial,sans-serif; color:#1f2937; }
+    .wrapper { max-width:600px; margin:32px auto; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,.06); }
+    .header { background:#1a56db; padding:32px 40px; text-align:center; }
+    .header h1 { color:#fff; margin:0; font-size:24px; font-weight:700; }
+    .body { padding:40px; }
+    .body h2 { font-size:20px; margin:0 0 12px; }
+    .body p { color:#6b7280; line-height:1.7; margin:0 0 16px; font-size:15px; }
+    .btn { display:inline-block; padding:14px 32px; background:#1a56db; color:#fff !important; border-radius:10px; font-weight:600; font-size:15px; text-decoration:none; margin:8px 0 24px; }
+    .footer { background:#f9fafb; border-top:1px solid #f0f0f0; padding:20px 40px; text-align:center; color:#9ca3af; font-size:12px; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <h1>ShopMG 🛍</h1>
+  </div>
+  <div class="body">
+    <h2>Bienvenue, <span th:text="${firstName}">Prénom</span> ! 🎉</h2>
+    <p>Votre compte a été créé avec succès. Vous pouvez dès maintenant explorer notre catalogue et passer vos premières commandes.</p>
+    <p>Pour activer votre compte et accéder à toutes les fonctionnalités, cliquez sur le bouton ci-dessous :</p>
+    <a th:href="${verifyUrl}" class="btn">Vérifier mon adresse email</a>
+    <p style="font-size:13px;color:#9ca3af;">Ce lien expire dans 24 heures. Si vous n'avez pas créé ce compte, ignorez cet email.</p>
+  </div>
+  <div class="footer">
+    <p>© 2025 ShopMG — E-Commerce Madagascar</p>
+    <p><a th:href="${frontendUrl}" style="color:#1a56db;">Visiter le site</a></p>
+  </div>
+</div>
+</body>
+</html>

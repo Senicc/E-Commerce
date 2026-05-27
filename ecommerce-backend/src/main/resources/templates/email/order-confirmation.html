@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Commande confirmée</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f4f5; font-family:'Inter',Arial,sans-serif; color:#1f2937; }
+    .wrapper { max-width:600px; margin:32px auto; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,.06); }
+    .header { background:#1a56db; padding:28px 40px; text-align:center; }
+    .header h1 { color:#fff; margin:0; font-size:22px; font-weight:700; }
+    .header p  { color:#bfdbfe; margin:6px 0 0; font-size:14px; }
+    .body { padding:36px 40px; }
+    .body h2   { font-size:18px; margin:0 0 8px; }
+    .body p    { color:#6b7280; line-height:1.7; font-size:14px; margin:0 0 16px; }
+    .order-num { display:inline-block; background:#eff6ff; color:#1a56db; padding:6px 16px; border-radius:8px; font-weight:700; font-size:15px; font-family:monospace; margin-bottom:24px; }
+    table.items { width:100%; border-collapse:collapse; margin:0 0 20px; }
+    table.items th { text-align:left; font-size:12px; color:#9ca3af; text-transform:uppercase; padding:8px 0; border-bottom:1px solid #f0f0f0; }
+    table.items td { padding:10px 0; font-size:14px; border-bottom:1px solid #f9fafb; vertical-align:top; }
+    .totals { background:#f9fafb; border-radius:10px; padding:16px 20px; }
+    .totals-row { display:flex; justify-content:space-between; font-size:14px; color:#6b7280; padding:3px 0; }
+    .totals-row.total { font-size:16px; font-weight:700; color:#111827; border-top:1px solid #e5e7eb; margin-top:8px; padding-top:10px; }
+    .btn { display:inline-block; padding:12px 28px; background:#1a56db; color:#fff !important; border-radius:10px; font-weight:600; font-size:14px; text-decoration:none; margin:20px 0 0; }
+    .footer { background:#f9fafb; border-top:1px solid #f0f0f0; padding:18px 40px; text-align:center; color:#9ca3af; font-size:12px; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <h1>✓ Commande confirmée</h1>
+    <p>Merci pour votre achat sur ShopMG !</p>
+  </div>
+  <div class="body">
+    <h2>Bonjour <span th:text="${firstName}">Prénom</span>,</h2>
+    <p>Votre commande a bien été reçue et est en cours de traitement.</p>
+    <div class="order-num" th:text="${orderNumber}">ORD-202506-00001</div>
+
+    <!-- Articles -->
+    <table class="items">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th style="text-align:center">Qté</th>
+          <th style="text-align:right">Prix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item : ${items}">
+          <td>
+            <strong th:text="${item.productName}">Nom produit</strong>
+            <br/><span style="color:#9ca3af;font-size:12px" th:text="${item.variantInfo}"></span>
+          </td>
+          <td style="text-align:center" th:text="${item.quantity}">1</td>
+          <td style="text-align:right;font-weight:600"
+              th:text="${#numbers.formatDecimal(item.totalPrice, 0, 'COMMA', 0, 'POINT') + ' MGA'}">0 MGA</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totaux -->
+    <div class="totals">
+      <div class="totals-row">
+        <span>Sous-total</span>
+        <span th:text="${#numbers.formatDecimal(subtotal, 0, 'COMMA', 0, 'POINT') + ' MGA'}">0 MGA</span>
+      </div>
+      <div class="totals-row">
+        <span>Livraison</span>
+        <span th:text="${shipping.compareTo(T(java.math.BigDecimal).ZERO) == 0 ? 'Gratuite' : #numbers.formatDecimal(shipping, 0, 'COMMA', 0, 'POINT') + ' MGA'}">0 MGA</span>
+      </div>
+      <div class="totals-row" th:if="${discount.compareTo(T(java.math.BigDecimal).ZERO) > 0}">
+        <span>Réduction</span>
+        <span style="color:#16a34a" th:text="'- ' + ${#numbers.formatDecimal(discount, 0, 'COMMA', 0, 'POINT')} + ' MGA'">0 MGA</span>
+      </div>
+      <div class="totals-row total">
+        <span>Total payé</span>
+        <span th:text="${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT') + ' MGA'}">0 MGA</span>
+      </div>
+    </div>
+
+    <a th:href="${orderUrl}" class="btn">Suivre ma commande</a>
+  </div>
+  <div class="footer">
+    <p>Des questions ? Contactez notre support via la messagerie de votre espace client.</p>
+    <p>© 2025 ShopMG — E-Commerce Madagascar</p>
+  </div>
+</div>
+</body>
+</html>

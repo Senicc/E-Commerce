@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mise à jour de votre commande</title>
+  <style>
+    body{margin:0;padding:0;background:#f4f4f5;font-family:'Inter',Arial,sans-serif;color:#1f2937;}
+    .wrapper{max-width:600px;margin:32px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06);}
+    .header{padding:28px 40px;text-align:center;}
+    .header.shipped  {background:#0891b2;}
+    .header.delivered{background:#059669;}
+    .header.cancelled{background:#dc2626;}
+    .header.default  {background:#1a56db;}
+    .header h1{color:#fff;margin:0;font-size:22px;font-weight:700;}
+    .body{padding:36px 40px;}
+    .body p{color:#6b7280;line-height:1.7;font-size:14px;margin:0 0 14px;}
+    .btn{display:inline-block;padding:12px 28px;background:#1a56db;color:#fff!important;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;margin-top:16px;}
+    .footer{background:#f9fafb;border-top:1px solid #f0f0f0;padding:16px 40px;text-align:center;color:#9ca3af;font-size:12px;}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div th:class="'header ' + ${status == 'SHIPPED' ? 'shipped' : (status == 'DELIVERED' ? 'delivered' : (status == 'CANCELLED' ? 'cancelled' : 'default'))}">
+    <h1 th:text="${status == 'SHIPPED' ? '🚚 Commande expédiée' : (status == 'DELIVERED' ? '✓ Commande livrée' : (status == 'CANCELLED' ? '✗ Commande annulée' : '📦 Mise à jour commande'))}">Statut</h1>
+  </div>
+  <div class="body">
+    <p>Bonjour <strong th:text="${firstName}">Prénom</strong>,</p>
+    <p th:if="${status == 'SHIPPED'}">Votre commande <strong th:text="${orderNumber}">ORD</strong> a été expédiée et est en route vers vous !</p>
+    <p th:if="${status == 'DELIVERED'}">Votre commande <strong th:text="${orderNumber}">ORD</strong> a bien été livrée. Nous espérons que vous êtes satisfait(e) de votre achat !</p>
+    <p th:if="${status == 'CANCELLED'}">Votre commande <strong th:text="${orderNumber}">ORD</strong> a été annulée. Si vous avez déjà été prélevé(e), un remboursement sera traité sous 5 à 10 jours ouvrés.</p>
+    <p th:unless="${status == 'SHIPPED' or status == 'DELIVERED' or status == 'CANCELLED'}">Le statut de votre commande <strong th:text="${orderNumber}">ORD</strong> a été mis à jour.</p>
+    <a th:href="${orderUrl}" class="btn">Voir ma commande</a>
+  </div>
+  <div class="footer"><p>© 2025 ShopMG — E-Commerce Madagascar</p></div>
+</div>
+</body>
+</html>

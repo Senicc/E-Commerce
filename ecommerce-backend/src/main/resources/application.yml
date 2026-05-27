@@ -1,0 +1,167 @@
+# =============================================================
+#  APPLICATION.YML — Configuration principale
+#  Les valeurs sensibles utilisent des variables d'environnement
+#  avec des valeurs par defaut pour le developpement local.
+# =============================================================
+
+spring:
+  application:
+    name: ecommerce-backend
+
+  profiles:
+    active: dev
+
+  # ---- Base de donnees PostgreSQL ----
+  datasource:
+    url:                  ${DB_URL:jdbc:postgresql://localhost:5432/ecommerce_db}
+    username:             ${DB_USERNAME:postgres}
+    password:             ${DB_PASSWORD:Algorithme}
+    driver-class-name:    org.postgresql.Driver
+    hikari:
+      maximum-pool-size:  10
+      minimum-idle:       2
+      connection-timeout: 30000
+      idle-timeout:       600000
+      max-lifetime:       1800000
+      pool-name:          EcommerceHikariPool
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect:              org.hibernate.dialect.PostgreSQLDialect
+        format_sql:           true
+        jdbc.batch_size:      20
+        order_inserts:        true
+        order_updates:        true
+        default_schema:       public
+
+  # ---- Flyway : migrations SQL automatiques ----
+  flyway:
+    enabled:              true
+    locations:            classpath:db/migration
+    baseline-on-migrate:  true
+    validate-on-migrate:  true
+    out-of-order:         false
+
+  # ---- Redis : cache + sessions WebSocket ----
+  data:
+    redis:
+      host:     ${REDIS_HOST:localhost}
+      port:     ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout:  2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle:   8
+          min-idle:   0
+
+  # ---- Email SMTP ----
+  mail:
+    host:     ${MAIL_HOST:smtp.gmail.com}
+    port:     ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth:              true
+          starttls.enable:   true
+          starttls.required: true
+          connectiontimeout: 5000
+          timeout:           5000
+          writetimeout:      5000
+
+  # ---- Upload fichiers ----
+  servlet:
+    multipart:
+      enabled:          true
+      max-file-size:    10MB
+      max-request-size: 50MB
+
+  # ---- Thymeleaf : templates email HTML ----
+  thymeleaf:
+    prefix:  classpath:/templates/
+    suffix:  .html
+    cache:   false
+    encoding: UTF-8
+
+# ---- Serveur HTTP ----
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api
+  compression:
+    enabled:    true
+    mime-types: application/json,application/xml,text/html,text/plain,text/css,application/javascript
+    min-response-size: 1024
+  error:
+    include-message:        always
+    include-binding-errors: always
+    include-stacktrace:     never
+
+# ---- JWT ----
+jwt:
+  secret:                   ${JWT_SECRET:Y2VjaS1lc3QtdW4tc2VjcmV0LWRlLWRldi1taW5pbXVtLTI1Ni1iaXRzLSEhISE=}
+  access-token-expiration:  900000      # 15 minutes en millisecondes
+  refresh-token-expiration: 604800000   # 7 jours en millisecondes
+
+# ---- Cloudinary : stockage images ----
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key:    ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+# ---- Stripe : paiements ----
+stripe:
+  secret-key:     ${STRIPE_SECRET_KEY:}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+  currency:       MGA
+
+# ---- URL frontend (utilise dans les emails) ----
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+
+# ---- Swagger / OpenAPI ----
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path:                      /swagger-ui.html
+    operations-sorter:         method
+    tags-sorter:               alpha
+    display-request-duration:  true
+    try-it-out-enabled:        true
+  show-actuator: false
+
+# ---- Spring Actuator : monitoring ----
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+# ---- Logging ----
+logging:
+  level:
+    root:                                    INFO
+    com.ecommerce:                           DEBUG
+    org.springframework.security:            INFO
+    org.springframework.web:                 INFO
+    org.hibernate.SQL:                       DEBUG
+    org.hibernate.type.descriptor.sql:       TRACE
+    org.flywaydb:                            INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file:    "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

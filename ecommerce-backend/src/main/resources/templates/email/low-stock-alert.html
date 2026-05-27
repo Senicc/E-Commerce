@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head><meta charset="UTF-8"/><title>Alerte stock faible</title>
+<style>body{margin:0;padding:0;background:#f4f4f5;font-family:'Inter',Arial,sans-serif;}.wrapper{max-width:600px;margin:32px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06);}.header{background:#d97706;padding:28px 40px;text-align:center;}.header h1{color:#fff;margin:0;font-size:20px;}.body{padding:36px 40px;}.body p{color:#6b7280;line-height:1.7;font-size:14px;margin:0 0 14px;}.alert-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px 20px;margin-bottom:20px;}.alert-box p{margin:0;color:#92400e;font-size:14px;}.btn{display:inline-block;padding:12px 28px;background:#d97706;color:#fff!important;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;}.footer{background:#f9fafb;border-top:1px solid #f0f0f0;padding:16px 40px;text-align:center;color:#9ca3af;font-size:12px;}</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header"><h1>⚠ Alerte stock faible</h1></div>
+  <div class="body">
+    <p>Bonjour,</p>
+    <p>Un produit de votre catalogue est en stock faible et nécessite votre attention :</p>
+    <div class="alert-box">
+      <p><strong th:text="${productName}">Nom produit</strong></p>
+      <p>Stock actuel : <strong th:text="${currentStock}">0</strong> unité(s)</p>
+    </div>
+    <p>Pensez à réapprovisionner ce produit pour éviter une rupture de stock.</p>
+    <a th:href="${dashboardUrl}" class="btn">Gérer le stock</a>
+  </div>
+  <div class="footer"><p>© 2025 ShopMG — E-Commerce Madagascar</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# =============================================================
+#  PROFIL PROD — production
+#  Active avec : SPRING_PROFILES_ACTIVE=prod
+#  TOUTES les valeurs viennent des variables d'environnement
+# =============================================================
+
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  thymeleaf:
+    cache: true
+
+  flyway:
+    out-of-order: false
+
+# ---- CORS strict en prod ----
+cors:
+  allowed-origins:
+    - https://www.monsite.mg
+    - https://admin.monsite.mg
+
+# ---- URL frontend en prod ----
+app:
+  frontend-url: ${FRONTEND_URL:https://www.monsite.mg}
+
+# ---- Logs minimaux en prod ----
+logging:
+  level:
+    root:                          WARN
+    com.ecommerce:                 INFO
+    org.springframework.security:  WARN
+    org.hibernate.SQL:             WARN
+  file:
+    name: /var/log/ecommerce/app.log
+    max-size: 100MB
+    max-history: 30
